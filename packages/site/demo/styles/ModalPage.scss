@@ -1,0 +1,13 @@
+@use '@/styles/index' as *;
+
+.modal-page {
+  .za-list-item__content {
+    .za-select {
+      margin-right: 15px;
+
+      &__input {
+        text-align: right;
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+@use '@/styles/index' as *;
+
+.mask-page {
+  .basic-demo {
+    .za-list-item__content {
+      padding: 60px 0;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,109 @@
+@use 'mixins';
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins" as mixins-mixins;
+
+$loading-spinner-count: 8;
+
+@include sass.b(loading) {
+  @include mixins-mixins.define(size, 24px);
+  @include mixins-mixins.define(size-large, 36px);
+  @include mixins-mixins.define(stroke-color, #e6e6e6);
+  @include mixins-mixins.define(stroke-active-color, var(--za-theme-primary));
+  @include mixins-mixins.define(spinner-item-color, #80858e);
+  @include mixins-mixins.define(spinner-item-width, 3px);
+  @include mixins-mixins.define(spinner-item-height, 32%);
+  @include mixins-mixins.define(spinner-item-border-radius, 1.5px);
+
+  display: inline-block;
+  position: relative;
+  transform: rotate(-90deg);
+  vertical-align: middle;
+
+  @include mixins.loading-size(var(--size));
+
+  @include sass.e(stroke) {
+    stroke: var(--stroke-color);
+  }
+
+  @include sass.e(line) {
+    stroke: var(--stroke-active-color);
+  }
+
+  @include sass.m(circular) {
+    display: inline-block;
+
+    svg {
+      vertical-align: top;
+      @include mixins-mixins.animation(rotate360, 2s linear infinite);
+    }
+
+    circle {
+      stroke-linecap: round;
+      stroke: var(--stroke-active-color);
+      @include mixins-mixins.animation(rotate-circular, 1.5s ease-in-out infinite);
+    }
+  }
+
+  @include sass.m(spinner) {
+    @include mixins-mixins.animation(rotate360, 0.8s linear infinite);
+
+    animation-timing-function: steps($loading-spinner-count);
+
+    div {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      @for $i from 1 through $loading-spinner-count {
+        &:nth-of-type(#{$i}) {
+          transform: rotate($i * calc(360 / $loading-spinner-count) * 1deg);
+          opacity: calc($i / $loading-spinner-count);
+        }
+      }
+
+      &::before {
+        content: '';
+        display: block;
+        width: var(--spinner-item-width);
+        height: var(--spinner-item-height);
+        margin: 0 auto;
+        background-color: var(--spinner-item-color);
+        border-radius: var(--spinner-item-border-radius);
+      }
+    }
+  }
+
+  /* sizes */
+  @include sass.m(lg) {
+    @include mixins.loading-size(var(--size-large));
+  }
+
+  @include mixins-mixins.keyframes(rotate-circular) {
+    0% {
+      stroke-dasharray: 1, 200;
+      stroke-dashoffset: 0;
+    }
+
+    50% {
+      stroke-dasharray: 120, 200;
+      stroke-dashoffset: -60;
+    }
+
+    100% {
+      stroke-dasharray: 120, 200;
+      stroke-dashoffset: -180;
+    }
+  }
+
+  @include mixins-mixins.keyframes(rotate360) {
+    from {
+      transform: rotate(0);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

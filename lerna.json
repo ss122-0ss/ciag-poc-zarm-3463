@@ -1,0 +1,12 @@
+{
+  "workspaces": ["packages/*"],
+  "version": "independent",
+  "command": {
+    "publish": {
+      "conventionalCommits": false,
+      "message": "chore(release): publish new version"
+    }
+  },
+  "npmClient": "pnpm",
+  "$schema": "node_modules/lerna/schemas/lerna-schema.json"
+}

@@ -1,0 +1,99 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../core/mixins/motion";
+
+@mixin slide-motion($className, $keyframeName) {
+  $name: #{sass.$prefixCls}-#{$className};
+  @include motion.make-motion($name, #{sass.$prefixCls}-#{$keyframeName});
+  .#{$name}-enter,
+  .#{$name}-appear {
+    animation-timing-function: ease-out;
+  }
+  .#{$name}-leave {
+    animation-timing-function: ease-in;
+  }
+}
+
+@include slide-motion(slide-up, slide-up);
+@include slide-motion(slide-down, slide-down);
+@include slide-motion(slide-left, slide-left);
+@include slide-motion(slide-right, slide-right);
+
+@keyframes #{sass.$prefixCls}-slide-up-in {
+  from {
+    transform: translate3d(0, 100px, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-up-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 100px, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-down-in {
+  from {
+    transform: translate3d(0, -100px, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-down-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -100px, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-left-in {
+  from {
+    transform: translate3d(-150px, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-left-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-150px, 0, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-right-in {
+  from {
+    transform: translate3d(150px, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-slide-right-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(150px, 0, 0);
+  }
+}

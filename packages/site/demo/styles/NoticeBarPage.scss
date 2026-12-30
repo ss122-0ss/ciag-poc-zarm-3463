@@ -1,0 +1,11 @@
+@use '@/styles/index' as *;
+
+.notice-bar-page {
+  .za-notice-bar {
+    margin-bottom: 15px;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+}

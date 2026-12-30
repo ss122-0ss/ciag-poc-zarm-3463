@@ -1,0 +1,39 @@
+@use 'mixins';
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins" as mixins-mixins;
+
+@include sass.b(custom-input) {
+  @include mixins-mixins.define(color, var(--za-color-text));
+  @include mixins-mixins.define(font-size, var(--za-font-size-md));
+  @include mixins-mixins.define(height, 28px);
+  @include mixins-mixins.define(line-height, 28px);
+  @include mixins-mixins.define(label-font-size, var(--za-font-size-sm));
+  @include mixins-mixins.define(placeholder-color, var(--za-color-text-placeholder));
+  @include mixins-mixins.define(disabled-color, var(--za-color-text-disabled));
+  @include mixins-mixins.define(clear-icon-size, 16px);
+  @include mixins-mixins.define(clear-icon-color, #ccc);
+  @include mixins-mixins.define(cursor-height, 20px);
+  @include mixins-mixins.define(cursor-width, 2px);
+  @include mixins-mixins.define(cursor-color, #597cf6);
+
+  @include mixins.input-base();
+  @include mixins.input-placeholder();
+  @include mixins.input-keyboard();
+
+  // 可清空
+  @include sass.m(clearable) {
+    @include mixins.input-clearable();
+  }
+
+  // 只读
+  @include sass.m(readonly) {
+    @include sass.e(content) {
+      height: auto;
+    }
+  }
+
+  // 禁用
+  @include sass.m(disabled) {
+    @include mixins.input-disabled();
+  }
+}

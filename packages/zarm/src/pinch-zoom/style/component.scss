@@ -1,0 +1,11 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+
+@include sass.b(pinch-zoom) {
+  touch-action: none;
+  min-height: 100%;
+
+  > * {
+    transform: scale(var(--scale)) translate(var(--x), var(--y));
+    transform-origin: 0 0;
+  }
+}

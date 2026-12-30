@@ -1,0 +1,60 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins";
+
+@include sass.b(pull) {
+  @include mixins.define(control-height, 50px);
+  @include mixins.define(control-font-size, 14px);
+  @include mixins.define(control-padding-vertical, 20px);
+  @include mixins.define(control-text-color, var(--za-color-text-caption));
+  @include mixins.define(control-icon-size, 22px);
+
+  overflow: hidden;
+  min-height: var(--control-height);
+  // overflow-x: hidden;
+  // overflow-y: scroll;
+  // height: r(300);
+  touch-action: pan-y;
+
+  @include sass.e(content) {
+    will-change: transform;
+    transform: translate3d(0, var(--control-height), 0);
+  }
+
+  @include sass.e(refresh, load) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  @include sass.e(refresh) {
+    margin-top: calc(var(--control-height) * -1);
+    height: var(--control-height);
+  }
+
+  @include sass.e(load) {
+    height: 0;
+
+    @include sass.m(show) {
+      height: var(--control-height);
+    }
+  }
+
+  @include sass.e(control) {
+    display: flex;
+    align-items: center;
+    padding: var(--control-padding-vertical) 0;
+    height: var(--control-height);
+    color: var(--control-text-color);
+    font-size: var(--control-font-size);
+
+    @include sass.b(icon) {
+      font-size: var(--control-icon-size);
+    }
+
+    * + span {
+      margin-left: 8px;
+    }
+  }
+}

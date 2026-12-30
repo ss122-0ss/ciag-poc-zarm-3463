@@ -1,0 +1,15 @@
+@use '@/styles/index' as *;
+
+.tabs-page {
+  .content {
+    padding: 10px;
+  }
+
+  .custom-width {
+    width: 250px;
+  }
+
+  .custom-height {
+    height: 200px;
+  }
+}

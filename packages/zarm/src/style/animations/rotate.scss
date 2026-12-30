@@ -1,0 +1,43 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../core/mixins/motion";
+
+@mixin rotate-motion($className, $keyframeName) {
+  $name: #{sass.$prefixCls}-#{$className};
+  @include motion.make-motion($name, #{sass.$prefixCls}-#{$keyframeName});
+  .#{$name}-enter,
+  .#{$name}-appear {
+    animation-timing-function: ease;
+  }
+  .#{$name}-leave {
+    animation-timing-function: ease;
+  }
+}
+
+@include rotate-motion(rotate, rotate);
+
+@keyframes #{sass.$prefixCls}-rotate-in {
+  from {
+    opacity: 0;
+    transform-origin: center;
+    transform: rotate3d(0, 0, 1, -180deg) scale3d(0.3, 0.3, 0.3);
+  }
+
+  to {
+    opacity: 1;
+    transform-origin: center;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes #{sass.$prefixCls}-rotate-out {
+  from {
+    opacity: 1;
+    transform-origin: center;
+  }
+
+  to {
+    opacity: 0;
+    transform-origin: center;
+    transform: rotate3d(0, 0, 1, 180deg) scale3d(0.3, 0.3, 0.3);
+  }
+}

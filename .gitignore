@@ -1,0 +1,21 @@
+*.log*
+.DS_Store
+.idea
+.vscode
+.history
+
+# npm
+package-lock.json
+node_modules
+.pnpm-store
+
+# bundle files
+es
+lib
+dist
+types
+
+# test
+coverage
+
+*.tsbuildinfo

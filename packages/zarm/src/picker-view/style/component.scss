@@ -1,0 +1,79 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins";
+
+@include sass.b(picker-view) {
+  @include mixins.define(background, #fff);
+  @include mixins.define(padding, 16px);
+  @include mixins.define(mask-start-background, rgba(255, 255, 255, 0.4));
+  @include mixins.define(mask-end-background, rgba(255, 255, 255, 0.8));
+  @include mixins.define(wheel-item-rows, 5);
+  @include mixins.define(wheel-item-height, 34px);
+  @include mixins.define(wheel-item-font-size, 20px);
+  @include mixins.define(wheel-item-text-color, var(--za-color-text));
+  @include mixins.define(wheel-item-disabled-text-color, var(--za-color-text-disabled));
+  @include mixins.define(wheel-item-selected-background, rgba(116, 116, 128, 0.08));
+  @include mixins.define(wheel-item-selected-border-radius, 7px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  padding: var(--padding);
+  background: var(--background);
+
+  @include sass.b(wheel) {
+    @include mixins.define(item-rows, var(--wheel-item-rows));
+    @include mixins.define(item-height, var(--wheel-item-height));
+    @include mixins.define(item-font-size, var(--wheel-item-font-size));
+    @include mixins.define(item-text-color, var(--wheel-item-text-color));
+    @include mixins.define(item-disabled-text-color, var(--wheel-item-disabled-text-color));
+  }
+
+  &:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: calc(100% - var(--padding) * 2);
+    height: var(--wheel-item-height);
+    left: var(--padding);
+    margin-top: calc(var(--wheel-item-height) / -2);
+    background: var(--wheel-item-selected-background);
+    border-radius: var(--wheel-item-selected-border-radius);
+  }
+
+  @include sass.e(mask) {
+    width: 100%;
+    height: calc((100% - var(--wheel-item-height)) / 2);
+    pointer-events: none;
+    transform: translateZ(0);
+
+    @include sass.m(top) {
+      position: absolute;
+      top: 0;
+      background:
+        linear-gradient(
+          to top,
+          var(--mask-start-background),
+          var(--mask-end-background)
+        );
+    }
+
+    @include sass.m(bottom) {
+      position: absolute;
+      bottom: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          var(--mask-start-background),
+          var(--mask-end-background)
+        );
+    }
+  }
+
+  @include sass.e(content) {
+    flex: 1;
+    display: flex;
+    width: 100%;
+  }
+}

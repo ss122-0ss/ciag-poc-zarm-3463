@@ -1,0 +1,165 @@
+@use '../../button/style/mixins' as mixins2;
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins";
+
+@include sass.b(checkbox) {
+  @include mixins.define(icon-size, 22px);
+  @include mixins.define(icon-background, transparent);
+  @include mixins.define(icon-border-radius, 22px);
+  @include mixins.define(icon-border-width, 1px);
+  @include mixins.define(icon-border-color, rgb(199, 199, 204));
+  @include mixins.define(tick-font-size, 16px);
+  @include mixins.define(tick-color, #fff);
+  @include mixins.define(tick-transition, all 0.2s cubic-bezier(0.71, -0.46, 0.88, 0.6));
+  @include mixins.define(text-margin-horizontal, 8px);
+  @include mixins.define(active-opacity, 0.6);
+  @include mixins.define(checked-icon-background, var(--za-theme-primary));
+  @include mixins.define(checked-icon-border-color, var(--za-theme-primary));
+  @include mixins.define(checked-tick-color, #fff);
+  @include mixins.define(disabled-icon-background, #f2f2f2);
+  @include mixins.define(disabled-icon-border-color, rgba(199, 199, 204, 0.7));
+  @include mixins.define(disabled-text-color, rgba(0, 0, 0, 0.3));
+  @include mixins.define(disabled-tick-color, #bcbcbc);
+
+  display: inline-flex;
+  vertical-align: text-bottom;
+  justify-content: flex-start;
+  align-items: center;
+  cursor: pointer;
+
+  &:not(&--disabled):active {
+    opacity: var(--active-opacity);
+  }
+
+  @include sass.e(icon) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  @include sass.e(input) {
+    display: none;
+  }
+
+  @include sass.e(text) {
+    vertical-align: middle;
+    margin: 0 var(--text-margin-horizontal);
+  }
+
+  @include sass.e(tick) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    border: var(--icon-border-width) solid var(--icon-border-color);
+    border-radius: var(--icon-border-radius);
+    background: var(--icon-background);
+
+    @include sass.b(icon) {
+      font-size: var(--tick-font-size);
+      color: var(--tick-color);
+      transform: scale(0);
+      transition: var(--tick-transition);
+    }
+  }
+
+  // 选中/半选状态
+  @include sass.m(checked, indeterminate) {
+    @include sass.e(tick) {
+      border-color: var(--checked-icon-border-color);
+      background: var(--checked-icon-background);
+
+      @include sass.b(icon) {
+        color: var(--checked-tick-color);
+        transform: scale(1);
+      }
+    }
+  }
+
+  // 禁用状态
+  @include sass.m(disabled) {
+    @include sass.e(input) {
+      cursor: not-allowed;
+    }
+
+    @include sass.e(text) {
+      color: var(--disabled-text-color);
+    }
+
+    @include sass.e(tick) {
+      border-color: var(--disabled-icon-border-color);
+      background: var(--disabled-icon-background);
+    }
+
+    @include sass.m(checked) {
+      @include sass.e(tick) {
+        border-color: var(--disabled-icon-border-color);
+        background: var(--disabled-icon-background);
+
+        @include sass.b(icon) {
+          color: var(--disabled-tick-color);
+        }
+      }
+    }
+  }
+}
+
+@include sass.b(checkbox-group) {
+  @include mixins.define(group-spacing-vertical, 8px);
+  @include mixins.define(group-spacing-horizontal, 24px);
+
+  display: inline-block;
+  vertical-align: middle;
+  overflow: hidden;
+
+  @include sass.e(inner) {
+    margin-right: calc(var(--group-spacing-horizontal) * -1);
+    margin-bottom: calc(var(--group-spacing-vertical) * -1);
+    line-height: 1;
+  }
+
+  @include sass.b(checkbox) {
+    margin-right: var(--group-spacing-horizontal);
+    margin-bottom: var(--group-spacing-vertical);
+  }
+
+  // 通栏样式
+  @include sass.m(block) {
+    width: 100%;
+
+    @include sass.e(inner) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    @include sass.b(checkbox) {
+      flex: 1;
+    }
+  }
+
+  // 按钮样式
+  @include sass.m(button) {
+    @include mixins.define(group-spacing-vertical, var(--za-padding-v-xs));
+    @include mixins.define(group-spacing-horizontal, var(--za-padding-h-xs));
+  }
+
+  @include sass.m(list) {
+    display: block;
+    overflow: visible;
+
+    @include sass.e(inner) {
+      margin-right: 0;
+      margin-bottom: 0;
+    }
+
+    @include sass.b(checkbox) {
+      display: flex;
+      margin-right: 0;
+      margin-bottom: 0;
+
+      @include sass.e(text) {
+        margin-left: 0;
+      }
+    }
+  }
+}

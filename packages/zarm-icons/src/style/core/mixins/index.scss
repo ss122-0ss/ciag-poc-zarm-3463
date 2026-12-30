@@ -1,0 +1,9 @@
+@use '~@zarm-design/bem/sass/za' as sass;
+
+$keyframesSeparator: '_';
+
+@mixin define($key, $value) {
+  $block: sass.str-replace(sass.get-block(&), '.', '');
+
+  --#{$key}: var(--#{$block + sass.$blockSeparator + $key}, #{$value});
+}

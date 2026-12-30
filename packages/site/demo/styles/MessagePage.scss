@@ -1,0 +1,15 @@
+@use '@/styles/index' as *;
+
+.message-page {
+  .za-panel__body {
+    padding: 15px;
+  }
+
+  .za-message {
+    margin-bottom: 15px;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+}

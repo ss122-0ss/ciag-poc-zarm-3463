@@ -1,0 +1,239 @@
+@use 'mixins';
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins" as mixins-mixins;
+
+@include sass.b(calendar) {
+  @include mixins-mixins.define(background, #fff);
+  @include mixins-mixins.define(padding-horizontal, var(--za-padding-h-md));
+  @include mixins-mixins.define(padding-vertical, 10px);
+  @include mixins-mixins.define(header-height, var(--za-height-md));
+  @include mixins-mixins.define(week-height, 40px);
+  @include mixins-mixins.define(week-font-size, 13px);
+  @include mixins-mixins.define(week-font-weight, 500);
+  @include mixins-mixins.define(week-background, #f2f2f2);
+  @include mixins-mixins.define(week-text-color, var(--za-color-text-caption));
+  @include mixins-mixins.define(month-font-size, 17px);
+  @include mixins-mixins.define(month-font-weight, 500);
+  @include mixins-mixins.define(month-height, 50px);
+  @include mixins-mixins.define(month-scroll-background, #fff);
+  @include mixins-mixins.define(day-height, 30px);
+  @include mixins-mixins.define(day-width, 30px);
+  @include mixins-mixins.define(day-font-size, 16px);
+  @include mixins-mixins.define(day-text-color, var(--za-color-text));
+  @include mixins-mixins.define(day-today-background, var(--za-theme-primary-lighter));
+  @include mixins-mixins.define(day-today-text-color, var(--za-theme-primary));
+  @include mixins-mixins.define(day-selected-background, var(--za-theme-primary));
+  @include mixins-mixins.define(day-selected-border-radius, 50%);
+  @include mixins-mixins.define(day-margin-vertical, 10px);
+  @include mixins-mixins.define(day-selected-text-color, #fff);
+  @include mixins-mixins.define(day-selected-shadow, 0 2px 5px 0 var(--za-theme-primary-lighter));
+  @include mixins-mixins.define(day-range-background, var(--za-theme-primary-lighter));
+  @include mixins-mixins.define(day-range-text-color, var(--za-theme-primary));
+  @include mixins-mixins.define(action-btn-disabled, var(--za-color-text-disabled));
+
+  background: var(--background);
+  user-select: none;
+  position: relative;
+
+  ul {
+    list-style-type: disc;
+  }
+
+  li {
+    display: inline-block;
+    width: calc(100% / 7);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  @include sass.b(picker-view) {
+    position: absolute;
+    top: var(--header-height);
+    z-index: 10;
+  }
+
+  @include sass.e(week) {
+    display: flex;
+    flex-wrap: wrap;
+    height: var(--week-height);
+    line-height: var(--week-height);
+    color: var(--week-text-color);
+    background: var(--week-background);
+    font-size: var(--week-font-size);
+    font-weight: var(--week-font-weight);
+    margin: 0;
+    padding: 0 var(--padding-horizontal);
+  }
+
+  @include sass.e(header) {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--padding-horizontal);
+    height: var(--header-height);
+    align-items: center;
+  }
+
+  @include sass.e(action) {
+    display: flex;
+
+    @include sass.e(action-btn) {
+      @include sass.m(disabled) {
+        color: var(--action-btn-disabled);
+      }
+    }
+  }
+
+  @include sass.e(title) {
+    @include sass.m(animate) {
+      @include sass.b(icon) {
+        transform: rotate(90deg);
+        transition: all 0.15s ease-in-out;
+      }
+    }
+  }
+
+  @include sass.e(body) {
+    padding: var(--padding-vertical) 0;
+    overflow: auto;
+  }
+
+  @include sass.e(scroll-month) {
+    display: none;
+    position: absolute;
+    top: var(--week-height);
+    width: 100%;
+    height: var(--month-height);
+    line-height: var(--month-height);
+    text-align: center;
+    transition: opacity 300ms ease-in-out;
+    background-image: linear-gradient(var(--month-scroll-background), transparent);
+    font-weight: var(--month-font-weight);
+    font-size: var(--month-font-size);
+
+    @include sass.m(entering, entered) {
+      display: block;
+      opacity: 1;
+    }
+
+    @include sass.m(exiting) {
+      display: block;
+      opacity: 0;
+    }
+  }
+
+  @include sass.e(month__wrapper) {
+    padding: 0 var(--padding-horizontal);
+    flex-shrink: 0;
+    width: 100%;
+
+    ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+  }
+
+  @include sass.e(month) {
+    height: var(--month-height);
+    line-height: var(--month-height);
+    padding: 0 var(--padding-horizontal);
+    font-size: var(--month-font-size);
+    font-weight: var(--month-font-weight);
+  }
+
+  @include sass.e(day) {
+    margin: var(--day-margin-vertical) 0;
+    position: relative;
+    font-size: var(--day-font-size);
+    color: var(--day-text-color);
+    cursor: pointer;
+
+    &__content {
+      width: var(--day-width);
+      height: var(--day-height);
+      background-color: transparent;
+      border-radius: var(--day-selected-border-radius);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+    }
+
+    @include sass.m(today) {
+      @include sass.b(calendar) {
+        @include sass.e(day__content) {
+          background: var(--day-today-background);
+          color: var(--day-today-text-color);
+        }
+      }
+    }
+
+    @include sass.m(selected) {
+      @include sass.b(calendar) {
+        @include sass.e(day__content) {
+          background: var(--day-selected-background);
+          color: var(--day-selected-text-color);
+          box-shadow: var(--day-selected-shadow);
+        }
+      }
+    }
+
+    @include sass.m(disabled) {
+      cursor: auto;
+      @include sass.b(calendar) {
+        @include sass.e(day__content) {
+          color: var(--za-color-text-disabled);
+        }
+      }
+    }
+
+    @include sass.m(range) {
+      background: var(--day-range-background);
+      color: var(--day-range-text-color);
+
+      @include sass.b(calendar) {
+        @include sass.e(day__content) {
+          background: var(--day-range-background);
+        }
+      }
+
+      &:first-child {
+        background-color: transparent;
+        @include mixins.linegradient(right);
+      }
+
+      &:last-child {
+        background-color: transparent;
+        @include mixins.linegradient(left);
+      }
+    }
+
+    @include sass.m(d6) {
+      background-color: transparent;
+      @include mixins.linegradient(left);
+    }
+
+    @include sass.m(d7) {
+      background-color: transparent;
+      @include mixins.linegradient(right);
+    }
+
+    @include sass.m(start) {
+      background-color: transparent;
+      @include mixins.linegradient(right);
+    }
+
+    @include sass.m(end) {
+      background-color: transparent;
+      @include mixins.linegradient(left);
+    }
+
+    @include sass.m(last, first) {
+      background-image: none;
+    }
+  }
+}

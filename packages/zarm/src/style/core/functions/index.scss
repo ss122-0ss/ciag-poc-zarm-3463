@@ -1,0 +1,24 @@
+@use 'string';
+@forward 'string';
+
+@function r($px) {
+  @return $px * 1px;
+}
+
+@function alpha($color, $opacity) {
+  $color: string.str-replace($color, 'var(');
+  $color: string.str-replace($color, ')');
+  $color-h: var(#{$color + '-h'});
+  $color-s: var(#{$color + '-s'});
+  $color-l: var(#{$color + '-l'});
+  @return hsla($color-h, $color-s, $color-l, $opacity);
+}
+
+@function lightness($color, $lightnessMultiplier) {
+  $color: string.str-replace($color, 'var(');
+  $color: string.str-replace($color, ')');
+  $color-h: var(#{$color + '-h'});
+  $color-s: var(#{$color + '-s'});
+  $color-l: var(#{$color + '-l'});
+  @return hsl($color-h, $color-s, calc(#{$color-l} * #{$lightnessMultiplier}));
+}

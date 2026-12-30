@@ -1,0 +1,129 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins";
+
+@mixin disableInput {
+  color: var(--input-text-color);
+  -webkit-text-fill-color: var(--input-text-color);
+  cursor: auto;
+}
+
+@include sass.b(stepper) {
+  @include mixins.define(height, 28px);
+  @include mixins.define(input-width, 56px);
+  @include mixins.define(input-background, transparent);
+  @include mixins.define(input-border-width, 1px);
+  @include mixins.define(input-border-color, transparent);
+  @include mixins.define(input-border-radius, var(--za-radius-md));
+  @include mixins.define(input-text-color, var(--za-color-text));
+  @include mixins.define(input-font-size, var(--za-font-size-md));
+  @include mixins.define(input-disabled-text-color, var(--za-color-text-disabled));
+  @include mixins.define(input-disabled-opacity, var(--za-opacity-disabled));
+  @include mixins.define(input-margin, 0 4px);
+  @include mixins.define(input-padding, 0 8px);
+  @include mixins.define(icon-font-size, 12px);
+
+  align-items: center;
+  display: flex;
+
+  @include sass.b(input) {
+    input {
+      height: 100%;
+      text-align: center;
+      -moz-appearance: textfield;
+
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0;
+      }
+    }
+
+    @include sass.m(disabled) {
+      input {
+        @include disableInput;
+      }
+    }
+
+    @include sass.e(content) {
+      height: 100%;
+      flex: 1;
+    }
+  }
+
+  @include sass.b(custom-input) {
+    @include sass.m(disabled) {
+      @include sass.e(virtual-input) {
+        @include disableInput;
+      }
+    }
+
+    @include sass.e(content) {
+      height: 100%;
+      flex: 1;
+    }
+
+    @include sass.e(virtual-input) {
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  @include sass.e(sub, plus) {
+    width: var(--height);
+    padding: 0;
+
+    @include sass.b(icon) {
+      font-size: var(--icon-font-size);
+    }
+  }
+
+  @include sass.e(input) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: var(--input-width);
+    height: var(--height);
+    margin: var(--input-margin);
+    padding: var(--input-padding);
+    font-size: var(--input-font-size);
+    background: var(--input-background);
+    color: var(--input-text-color);
+    text-align: center;
+    border: var(--input-border-width) solid var(--input-border-color);
+    border-radius: 0;
+    outline: 0;
+    -webkit-appearance: none;
+  }
+
+  @include sass.m(disabled) {
+    @include sass.e(input) {
+      input {
+        color: var(--input-disabled-text-color);
+        -webkit-text-fill-color: var(--input-disabled-text-color);
+        opacity: var(--input-disabled-opacity);
+      }
+    }
+  }
+
+  @include sass.m(radius) {
+    @include sass.e(input) {
+      border-radius: var(--input-border-radius);
+    }
+  }
+
+  @include sass.m(circle) {
+    @include sass.e(input) {
+      border-radius: var(--height);
+    }
+  }
+
+  @include sass.m(lg) {
+    @include mixins.define(height, 36px);
+    @include mixins.define(input-width, 72px);
+    @include mixins.define(input-margin, 0 6px);
+    @include mixins.define(input-padding, 0 8px);
+    @include mixins.define(icon-font-size, 14px);
+  }
+}

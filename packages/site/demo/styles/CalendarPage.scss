@@ -1,0 +1,38 @@
+@use '@/styles/index' as *;
+
+.calendar-page {
+  .za-calendar {
+    &__body {
+      max-height: 50vh;
+    }
+  }
+
+  .za-list-item--inline .za-list-item__title {
+    width: 120px;
+  }
+
+  .custom {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    &__text {
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+  }
+}
+
+.za-calendar__day--selected {
+  .custom__text {
+    color: var(--day-selected-background);
+  }
+}

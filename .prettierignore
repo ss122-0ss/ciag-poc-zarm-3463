@@ -1,0 +1,7 @@
+dist/
+es/
+lib/
+coverage/
+assets/
+types/
+/.nx/workspace-data

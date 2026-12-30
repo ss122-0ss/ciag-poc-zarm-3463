@@ -1,0 +1,62 @@
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins";
+
+@include sass.b(toast) {
+  @include mixins.define(text-color, var(--za-color-text-inverse));
+  @include mixins.define(font-size, 13px);
+  @include mixins.define(border-radius, 6px);
+  @include mixins.define(background, rgba(0, 0, 0, var(--za-opacity-toast)));
+  @include mixins.define(icon-color, var(--za-color-text-inverse));
+  @include mixins.define(icon-size, 50px);
+
+  max-width: 85%;
+  color: var(--text-color);
+  font-size: var(--font-size);
+  line-height: 1.5;
+  position: relative;
+  border-radius: var(--border-radius);
+  background: var(--background);
+  margin: 0 32px;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+
+  @include sass.e(wrapper) {
+    pointer-events: none;
+  }
+
+  @include sass.m(text) {
+    padding: var(--za-padding-v-md) var(--za-padding-h-md);
+    pointer-events: all;
+  }
+
+  @include sass.m(icon) {
+    padding: 15px;
+    pointer-events: all;
+
+    @include sass.e(text) {
+      min-width: 70px;
+      margin-top: var(--za-padding-v-md);
+    }
+  }
+
+  @include sass.e(text) {
+    word-break: break-all;
+  }
+
+  @include sass.e(icon) {
+    min-width: 50px;
+    min-height: 50px;
+    color: var(--icon-color);
+    font-size: var(--icon-size);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+
+    @include sass.b(icon) {
+      @include mixins.define(font-size, var(--icon-size));
+    }
+  }
+}

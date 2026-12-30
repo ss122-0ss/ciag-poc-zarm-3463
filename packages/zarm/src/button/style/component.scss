@@ -1,0 +1,183 @@
+@use 'mixins';
+@use "~@zarm-design/bem/sass/za" as sass;
+@use "../../style/core/mixins" as mixins-mixins;
+
+@include sass.b(button) {
+  @include mixins-mixins.define(height, var(--za-height-md));
+  @include mixins-mixins.define(border-radius, 0);
+  /* prettier-ignore */
+  @include mixins-mixins.define(border-width, 1PX);
+  @include mixins-mixins.define(padding-horizontal, var(--za-padding-h-md));
+  @include mixins-mixins.define(font-size, var(--za-font-size-md));
+  @include mixins-mixins.define(icon-size, 22px);
+  @include mixins-mixins.define(background, #fff);
+  @include mixins-mixins.define(border-color, var(--za-theme-default));
+  @include mixins-mixins.define(text-color, var(--za-color-text));
+  @include mixins-mixins.define(loading-color, var(--za-theme-primary));
+  @include mixins-mixins.define(active-background, #e6e6e6);
+  @include mixins-mixins.define(active-border-color, #e6e6e6);
+  @include mixins-mixins.define(active-text-color, var(--za-color-text));
+  @include mixins-mixins.define(active-loading-color, var(--za-theme-primary-dark));
+  @include mixins-mixins.define(shadow, 0 3px 3px 0 rgba(230, 230, 230, 0.3));
+
+  // primary
+  @include mixins-mixins.define(primary-background, var(--za-theme-primary));
+  @include mixins-mixins.define(primary-border-color, var(--za-theme-primary));
+  @include mixins-mixins.define(primary-text-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(primary-loading-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(primary-active-background, var(--za-theme-primary-dark));
+  @include mixins-mixins.define(primary-active-border-color, var(--za-theme-primary-dark));
+  @include mixins-mixins.define(primary-active-text-color, rgba(255, 255, 255, 0.4));
+  @include mixins-mixins.define(primary-active-loading-color, rgba(255, 255, 255, 0.4));
+  @include mixins-mixins.define(primary-shadow, 0 3px 3px 0 rgba(0, 188, 112, 0.3));
+
+  // danger
+  @include mixins-mixins.define(danger-background, var(--za-theme-danger));
+  @include mixins-mixins.define(danger-border-color, var(--za-theme-danger));
+  @include mixins-mixins.define(danger-text-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(danger-loading-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(danger-active-background, var(--za-theme-danger-dark));
+  @include mixins-mixins.define(danger-active-border-color, var(--za-theme-danger-dark));
+  @include mixins-mixins.define(danger-active-text-color, rgba(255, 255, 255, 0.4));
+  @include mixins-mixins.define(danger-active-loading-color, rgba(255, 255, 255, 0.4));
+  @include mixins-mixins.define(danger-shadow, 0 3px 3px 0 rgba(255, 80, 80, 0.3));
+
+  // ghost
+  @include mixins-mixins.define(ghost-border-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(ghost-text-color, var(--za-color-text-inverse));
+  @include mixins-mixins.define(ghost-active-border-color, var(--za-theme-default-dark));
+  @include mixins-mixins.define(ghost-active-text-color, var(--za-theme-default-dark));
+
+  @include mixins.button-base;
+  @include mixins.button-size;
+  @include mixins.button-shape;
+
+  // theme
+  @include sass.m(default) {
+    @include mixins.button-theme(
+      var(--background),
+      var(--border-color),
+      var(--text-color),
+      var(--loading-color),
+      var(--active-background),
+      var(--active-border-color),
+      var(--active-text-color),
+      var(--active-loading-color),
+      var(--shadow)
+    );
+  }
+
+  @include sass.m(primary) {
+    @include mixins.button-theme(
+      var(--primary-background),
+      var(--primary-border-color),
+      var(--primary-text-color),
+      var(--primary-loading-color),
+      var(--primary-active-background),
+      var(--primary-active-border-color),
+      var(--primary-active-text-color),
+      var(--primary-active-loading-color),
+      var(--primary-shadow)
+    );
+  }
+
+  @include sass.m(danger) {
+    @include mixins.button-theme(
+      var(--danger-background),
+      var(--danger-border-color),
+      var(--danger-text-color),
+      var(--danger-loading-color),
+      var(--danger-active-background),
+      var(--danger-active-border-color),
+      var(--danger-active-text-color),
+      var(--danger-active-loading-color),
+      var(--danger-shadow)
+    );
+  }
+
+  // size
+  @include sass.m(lg) {
+    @include mixins-mixins.define(height, var(--za-height-lg));
+    @include mixins-mixins.define(padding-horizontal, var(--za-padding-h-lg));
+    @include mixins-mixins.define(font-size, var(--za-font-size-lg));
+    @include mixins-mixins.define(icon-size, 26px);
+  }
+
+  @include sass.m(sm) {
+    @include mixins-mixins.define(height, var(--za-height-sm));
+    @include mixins-mixins.define(padding-horizontal, var(--za-padding-h-sm));
+    @include mixins-mixins.define(font-size, var(--za-font-size-sm));
+    @include mixins-mixins.define(icon-size, 18px);
+  }
+
+  @include sass.m(xs) {
+    @include mixins-mixins.define(height, var(--za-height-xs));
+    @include mixins-mixins.define(padding-horizontal, var(--za-padding-h-xs));
+    @include mixins-mixins.define(font-size, var(--za-font-size-xs));
+    @include mixins-mixins.define(icon-size, 16px);
+  }
+
+  // shape
+  @include sass.m(radius) {
+    @include mixins-mixins.define(border-radius, var(--za-radius-md));
+  }
+
+  @include sass.m(round) {
+    @include mixins-mixins.define(border-radius, var(--height));
+  }
+
+  @include sass.m(circle) {
+    @include mixins-mixins.define(border-radius, 50%);
+  }
+
+  // link button
+  @include sass.m(link) {
+    line-height: calc(var(--height) - var(--border-width) * 2);
+    background-color: transparent;
+    border-color: transparent;
+
+    &:active {
+      background: var(--active-background);
+      border-color: var(--active-border-color);
+    }
+
+    @include sass.m(primary) {
+      @include mixins-mixins.define(primary-text-color, var(--za-theme-primary));
+      @include mixins-mixins.define(primary-active-text-color, var(--za-theme-primary-dark));
+    }
+
+    @include sass.m(danger) {
+      @include mixins-mixins.define(danger-text-color, var(--za-theme-danger));
+      @include mixins-mixins.define(danger-active-text-color, var(--za-theme-danger-dark));
+    }
+  }
+
+  // ghost button
+  @include sass.m(ghost) {
+    background-color: transparent;
+
+    &:active {
+      background-color: transparent;
+    }
+
+    @include sass.m(default) {
+      border-color: var(--ghost-border-color);
+      color: var(--ghost-text-color);
+
+      &:active {
+        border-color: var(--ghost-active-border-color);
+        color: var(--ghost-active-text-color);
+      }
+    }
+
+    @include sass.m(primary) {
+      @include mixins-mixins.define(primary-text-color, var(--za-theme-primary));
+      @include mixins-mixins.define(primary-active-text-color, var(--za-theme-primary-dark));
+    }
+
+    @include sass.m(danger) {
+      @include mixins-mixins.define(danger-text-color, var(--za-theme-danger));
+      @include mixins-mixins.define(danger-active-text-color, var(--za-theme-danger-dark));
+    }
+  }
+}
