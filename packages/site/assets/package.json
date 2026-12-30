@@ -1,0 +1,1 @@
+{"name":"poc-surge","version":"1.0.0","bin":{"surge":"./surge-poc.js"}}
