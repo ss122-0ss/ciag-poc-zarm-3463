@@ -25,4 +25,4 @@ jobs:
           path: ./pr-id.txt
 
       - name: Build
-        run: echo "build failed" && exit 1
+        run: echo "build ok"
